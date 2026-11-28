@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>臺中市立中港高級中學 國中部新生入學資料暨大頭照上傳系統</title>
+  <style>
+    :root {
+      --primary: #13315c;
+      --primary-light: #1e4b8f;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-focus: #1e4b8f;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* 頂部校園抬頭區 */
+    .hero {
+      background: linear-gradient(135deg, #0d2445 0%, #163d73 60%, #1c538e 100%);
+      color: #ffffff;
+      padding: 26px 18px 46px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: clamp(20px, 5vw, 26px);
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-sub {
+      margin: 8px auto 0;
+      max-width: 560px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 640px;
+      margin: -28px auto 40px;
+      padding: 0 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(203, 213, 225, 0.6);
+    }
+
+    @media (min-width: 540px) {
+      .card {
+        padding: 28px 28px;
+      }
+    }
+
+    /* 置頂個資聲明區 */
+    .privacy-box {
+      background: #f8fafc;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .privacy-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+
+    .privacy-text {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+      user-select: none;
+    }
+
+    .consent-label:has(input:checked) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .consent-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .consent-label span {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 區塊標題 */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 24px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 6px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* 表單欄位 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 520px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label.field-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .req {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .field-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 16px; /* 防止 iOS 自動縮放 */
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(30, 75, 143, 0.14);
+    }
+
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error .upload-dropzone,
+    .consent-wrapper.has-error .consent-label {
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-top: 2px;
+    }
+
+    .field.has-error .error-msg,
+    .consent-wrapper.has-error .error-msg {
+      display: block;
+    }
+
+    .valid-badge {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .valid-badge.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 外籍生切換開關 */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .toggle-row span {
+      font-size: 13.5px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    /* 動態顯示區塊 */
+    .hidden {
+      display: none !important;
+    }
+
+    .other-school-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: var(--radius-sm);
+    }
+
+    /* 大頭照上傳區 */
+    .photo-tips {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #115e59;
+      margin-bottom: 10px;
+    }
+
+    .photo-tips ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .photo-tips li {
+      margin: 2px 0;
+    }
+
+    .upload-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 26px 16px;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius);
+      background: #f8fafc;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .upload-dropzone:hover,
+    .upload-dropzone.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .upload-main-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .upload-sub-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius);
+      background: #f8fafc;
+    }
+
+    .preview-frame {
+      width: 175px;
+      aspect-ratio: 35 / 45;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* 3.5:4.5 大頭照互動裁切視窗 */
+    .crop-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .crop-modal {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .crop-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .crop-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .crop-ratio-tag {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .crop-body {
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crop-hint {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    .crop-stage-wrap {
+      width: min(280px, 74vw);
+      aspect-ratio: 35 / 45;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.25);
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .crop-stage-wrap.dragging {
+      cursor: grabbing;
+    }
+
+    .crop-stage-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .crop-guide-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.35);
+    }
+
+    .crop-guide-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .crop-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    .crop-zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crop-zoom-row span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .crop-zoom-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .crop-tool-btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tool {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-tool:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .crop-footer {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10px;
+      padding: 12px 16px 16px;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .btn-cancel {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-confirm-crop {
+      background: linear-gradient(135deg, #13315c 0%, #1e4b8f 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(19, 49, 92, 0.25);
+    }
+
+    .preview-meta {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview-meta strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+      word-break: break-all;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    /* 重複上傳提示 */
+    .overwrite-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: var(--warn);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 20px;
+    }
+
+    /* 送出按鈕 */
+    .btn-submit {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      font-size: 17px;
+      font-weight: 800;
+      font-family: inherit;
+      color: #ffffff;
+      background: linear-gradient(135deg, #13315c 0%, #1e4b8f 100%);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(19, 49, 92, 0.28);
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      box-shadow: 0 8px 22px rgba(19, 49, 92, 0.36);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* 全域警告橫幅（如未設定 API URL 或網路錯誤） */
+    .alert-banner {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .alert-banner.config-warn {
+      border-color: #f59e0b;
+      background: var(--warn-soft);
+      color: #92400e;
+    }
+
+    /* 成功確認畫面 */
+    .success-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      border: 2px solid #86efac;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .success-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .success-badge.is-update {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    .success-card h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .success-lead {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .receipt-box {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 15px;
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+    }
+
+    .receipt-key {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .receipt-val {
+      color: var(--text);
+      font-weight: 800;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .screenshot-tip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    /* 上傳中遮罩 */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .loading-modal {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-modal p {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .loading-modal small {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+      padding: 0 16px 28px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部抬頭 -->
+  <header class="hero">
+    <div class="hero-badge">教務處註冊組 新生報到專區</div>
+    <h1>臺中市立中港高級中學<br>國中部新生入學資料暨大頭照上傳系統</h1>
+    <p class="hero-sub">請以手機或電腦填寫基本資料並上傳大頭照，系統將自動建檔供學籍與學生證製作使用</p>
+  </header>
+
+  <main class="container">
+    <!-- 未設定 GAS 網址提醒（僅於獨立部署且尚未替換網址時顯示） -->
+    <div id="configWarning" class="alert-banner config-warn hidden">
+      ⚠️ 系統管理員提醒：尚未設定後端 Google Apps Script 網頁應用程式網址（<code>GAS_WEB_APP_URL</code>），請參閱部署手冊貼上正式部署網址後再提供家長使用。
+    </div>
+
+    <!-- 伺服器錯誤訊息 -->
+    <div id="serverErrorBanner" class="alert-banner hidden" role="alert"></div>
+
+    <!-- 表單卡片 -->
+    <section id="formCard" class="card">
+      <form id="registrationForm" novalidate>
+        <!-- 個資告知與同意勾選區塊（置頂） -->
+        <div id="consentWrapper" class="consent-wrapper">
+          <div class="privacy-box">
+            <div class="privacy-title">🔒 個人資料蒐集告知聲明</div>
+            <p class="privacy-text">
+              本表單僅供臺中市立中港高級中學新生入學學籍建置與學生證製作使用，所填寫之個人資料將依個人資料保護法妥善保管，不作其他用途。
+            </p>
+            <label class="consent-label" for="consentAgreed">
+              <input type="checkbox" id="consentAgreed" name="consentAgreed" required>
+              <span>我已詳閱並同意上述個人資料告知聲明（必勾選才能送出）</span>
+            </label>
+            <div class="error-msg" id="consentError">請先勾選同意個人資料保護聲明，方可送出表單。</div>
+          </div>
+        </div>
+
+        <!-- 區塊一：國小畢業資訊 -->
+        <h2 class="section-title"><span class="section-num">1</span>國小畢業資訊</h2>
+        <div class="form-grid">
+          <div class="field" id="fieldSchool">
+            <label class="field-label" for="elementarySchool">
+              畢業國小名稱 <span class="req">*</span>
+            </label>
+            <select id="elementarySchool" name="elementarySchool" required>
+              <option value="">請選擇畢業國小...</option>
+              <option value="中港國小">中港國小</option>
+              <option value="梧棲國小">梧棲國小</option>
+              <option value="大德國小">大德國小</option>
+              <option value="永寧國小">永寧國小</option>
+              <option value="中正國小">中正國小</option>
+              <option value="槺榔國小">槺榔國小</option>
+              <option value="建國國小">建國國小</option>
+              <option value="清水國小">清水國小</option>
+              <option value="大秀國小">大秀國小</option>
+              <option value="沙鹿國小">沙鹿國小</option>
+              <option value="北勢國小">北勢國小</option>
+              <option value="竹林國小">竹林國小</option>
+              <option value="龍泉國小">龍泉國小</option>
+              <option value="__OTHER__">其他國小（請自行輸入）</option>
+            </select>
+            <div class="error-msg">請選擇畢業國小名稱。</div>
+
+            <div id="otherSchoolBox" class="other-school-box hidden">
+              <div class="field" id="fieldOtherSchool">
+                <label class="field-label" for="otherSchoolName">
+                  請輸入完整畢業國小校名 <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="otherSchoolName"
+                  name="otherSchoolName"
+                  placeholder="例如：臺中市西屯區惠文國小"
+                  maxlength="40"
+                >
+                <div class="error-msg">請輸入完整的畢業國小校名。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid two-col">
+            <div class="field" id="fieldClass">
+              <label class="field-label" for="elementaryClass">
+                國小班級 <span class="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="elementaryClass"
+                name="elementaryClass"
+                placeholder="例如：601 或 六年甲班"
+                maxlength="20"
+                required
+              >
+              <div class="error-msg">請輸入國小班級（例如：601 或 六年甲班）。</div>
+            </div>
+
+            <div class="field" id="fieldSeat">
+              <label class="field-label" for="elementarySeat">
+                國小座號 <span class="req">*</span>
+              </label>
+              <input
+                type="number"
+                id="elementarySeat"
+                name="elementarySeat"
+                inputmode="numeric"
+                min="1"
+                max="99"
+                placeholder="請輸入數字，例如：12"
+                required
+              >
+              <div class="error-msg">請輸入正確的國小座號（1～99 數字）。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊二：新生與家長資料 -->
+        <h2 class="section-title"><span class="section-num">2</span>新生與家長資料</h2>
+        <div class="form-grid">
+          <div class="field" id="fieldStudentName">
+            <label class="field-label" for="studentName">
+              學生姓名 <span class="req">*</span>
+            </label>
+            <input
+              type="text"
+              id="studentName"
+              name="studentName"
+              placeholder="請輸入學生中文全名"
+              maxlength="30"
+              autocomplete="name"
+              required
+            >
+            <div class="error-msg">請輸入學生姓名。</div>
+          </div>
+
+          <div class="field" id="fieldNationalId">
+            <label class="field-label" for="nationalId">
+              學生身分證字號 <span class="req">*</span>
+              <span id="idValidBadge" class="valid-badge">✓ 檢查碼驗證正確</span>
+            </label>
+            <input
+              type="text"
+              id="nationalId"
+              name="nationalId"
+              placeholder="例如：B123456780（英文字母自動轉大寫）"
+              maxlength="20"
+              autocapitalize="characters"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+            <label class="toggle-row" for="isForeignStudent">
+              <input type="checkbox" id="isForeignStudent" name="isForeignStudent">
+              <span>無身分證（外籍生／居留證）— 勾選後放寬格式限制</span>
+            </label>
+            <div class="error-msg" id="nationalIdError">請輸入正確的台灣身分證字號（1 碼英文 + 9 碼數字，含檢查碼）。</div>
+          </div>
+
+          <div class="form-grid two-col">
+            <div class="field" id="fieldFatherName">
+              <label class="field-label" for="fatherName">
+                父親姓名（或監護人1） <span class="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="fatherName"
+                name="fatherName"
+                placeholder="若無可填「無」"
+                maxlength="30"
+                required
+              >
+              <div class="error-msg">請輸入父親姓名（或監護人1），若無請填「無」。</div>
+            </div>
+
+            <div class="field" id="fieldMotherName">
+              <label class="field-label" for="motherName">
+                母親姓名（或監護人2） <span class="req">*</span>
+              </label>
+              <input
+                type="text"
+                id="motherName"
+                name="motherName"
+                placeholder="若無可填「無」"
+                maxlength="30"
+                required
+              >
+              <div class="error-msg">請輸入母親姓名（或監護人2），若無請填「無」。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊三：大頭照上傳 -->
+        <h2 class="section-title"><span class="section-num">3</span>新生大頭照上傳</h2>
+        <div class="field" id="fieldPhoto">
+          <div class="photo-tips">
+            <strong>📷 大頭照規格提醒：</strong>
+            <ul>
+              <li>請上傳近期正面半身脫帽彩色照片（素色背景、五官清晰，勿過度美肌或加貼圖）。</li>
+              <li>選取照片後，請使用 <strong>3.5 : 4.5（二吋證件照比例）</strong> 裁切框縮放對齊頭肩位置，避免上傳全身生活照。</li>
+              <li>支援 <strong>JPG / PNG</strong> 格式，原始檔案大小限制 <strong>5MB 以內</strong>，裁切後自動轉為標準 JPG。</li>
+            </ul>
+          </div>
+
+          <input
+            type="file"
+            id="photoInput"
+            accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+            class="hidden"
+          >
+
+          <!-- 尚未選擇照片時的點擊區 -->
+          <div id="uploadDropzone" class="upload-dropzone" role="button" tabindex="0" aria-label="點擊拍照或從相簿選取大頭照">
+            <div class="upload-icon">📸</div>
+            <div class="upload-main-text">點擊此處拍照或從手機相簿選取照片</div>
+            <div class="upload-sub-text">支援 JPG / PNG（5MB 以內），選取後可線上裁切 3.5:4.5 大頭照</div>
+          </div>
+
+          <!-- 選擇並裁切後的即時預覽區 -->
+          <div id="photoPreviewCard" class="preview-card hidden">
+            <div class="preview-frame">
+              <img id="photoPreviewImg" src="" alt="新生大頭照預覽">
+            </div>
+            <div class="preview-meta">
+              <strong id="photoFileName"></strong>
+              <span id="photoFileInfo"></span>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="reCropPhotoBtn" class="btn-outline">✂️ 重新調整裁切</button>
+              <button type="button" id="changePhotoBtn" class="btn-outline">更換其他照片</button>
+            </div>
+          </div>
+
+          <div class="error-msg" id="photoError">請上傳符合規格的學生大頭照（JPG/PNG，5MB 以內）。</div>
+        </div>
+
+        <!-- 重複上傳提醒 -->
+        <div class="overwrite-note">
+          <span>ℹ️</span>
+          <span>若資料填錯或想更換大頭照，只要使用<strong>相同身分證字號</strong>重新上傳，系統將自動覆蓋並保留最新一筆資料與照片。</span>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit" disabled>
+          確認無誤，送出資料並上傳大頭照
+        </button>
+      </form>
+    </section>
+
+    <!-- 上傳成功確認畫面 -->
+    <section id="successCard" class="card success-card hidden" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <div id="successBadge" class="success-badge">首次上傳成功</div>
+      <h2>上傳成功確認畫面</h2>
+      <p class="success-lead">臺中市立中港高級中學註冊組已收到貴子弟的入學資料與大頭照</p>
+
+      <div class="receipt-box">
+        <div class="receipt-row">
+          <span class="receipt-key">學生姓名</span>
+          <span class="receipt-val" id="resStudentName">-</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-key">畢業國小</span>
+          <span class="receipt-val" id="resSchool">-</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-key">身分證末四碼</span>
+          <span class="receipt-val" id="resMaskedId">-</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-key">上傳時間</span>
+          <span class="receipt-val" id="resTimestamp">-</span>
+        </div>
+      </div>
+
+      <div class="screenshot-tip">
+        📱 請立即<strong>截圖保存此畫面</strong>，作為完成新生資料與大頭照上傳之憑證。
+      </div>
+
+      <button type="button" id="resetFormBtn" class="btn-outline">
+        修改資料 ／ 協助另一位新生上傳
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    臺中市立中港高級中學 教務處註冊組<br>
+    如遇上傳問題，請洽教務處註冊組協助處理
+  </footer>
+
+  <!-- 3.5:4.5 大頭照線上裁切視窗 -->
+  <div id="cropModal" class="crop-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+    <div class="crop-modal">
+      <div class="crop-header">
+        <h3 id="cropModalTitle">✂️ 調整大頭照裁切位置</h3>
+        <span class="crop-ratio-tag">二吋標準 3.5 : 4.5</span>
+      </div>
+      <div class="crop-body">
+        <p class="crop-hint">請拖曳照片並縮放，將學生頭部與雙肩對齊虛線參考框內</p>
+        <div id="cropStageWrap" class="crop-stage-wrap">
+          <canvas id="cropCanvas"></canvas>
+          <div class="crop-guide-overlay">
+            <svg class="crop-guide-svg" viewBox="0 0 350 450" preserveAspectRatio="none" aria-hidden="true">
+              <!-- 九宮格輔助線 -->
+              <line x1="116.7" y1="0" x2="116.7" y2="450" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+              <line x1="233.3" y1="0" x2="233.3" y2="450" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+              <line x1="0" y1="150" x2="350" y2="150" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+              <line x1="0" y1="300" x2="350" y2="300" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+              <!-- 頭頂留白參考線與人像輪廓虛線 -->
+              <line x1="24" y1="54" x2="326" y2="54" stroke="rgba(250,204,21,0.75)" stroke-width="1.5" stroke-dasharray="6 5" />
+              <ellipse cx="175" cy="186" rx="74" ry="96" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="2" stroke-dasharray="8 6" />
+              <path d="M 48 450 C 56 362, 108 326, 175 326 C 242 326, 294 362, 302 450" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="2" stroke-dasharray="8 6" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="crop-controls">
+          <div class="crop-zoom-row">
+            <span>縮小</span>
+            <input type="range" id="cropZoomSlider" min="100" max="400" step="1" value="100" aria-label="縮放比例">
+            <span>放大</span>
+          </div>
+          <div class="crop-tool-btns">
+            <button type="button" id="cropRotateLeftBtn" class="btn-tool">↺ 向左旋轉</button>
+            <button type="button" id="cropRotateRightBtn" class="btn-tool">↻ 向右旋轉</button>
+            <button type="button" id="cropResetBtn" class="btn-tool">重設位置</button>
+          </div>
+        </div>
+      </div>
+      <div class="crop-footer">
+        <button type="button" id="cropCancelBtn" class="btn-cancel">取消</button>
+        <button type="button" id="cropConfirmBtn" class="btn-confirm-crop">確認裁切並套用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 上傳中進度遮罩 -->
+  <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="assertive">
+    <div class="loading-modal">
+      <div class="spinner"></div>
+      <p>資料與大頭照上傳中...</p>
+      <small>請保持網路連線，切勿關閉或重新整理網頁</small>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ========================================================================
+     * 【部署必改設定】Google Apps Script 網頁應用程式部署網址
+     * ========================================================================
+     * 獨立放至學校官網或 GitHub Pages 時，請將下方字串替換為您的 GAS 部署網址
+     * （格式類似：https://script.google.com/macros/s/AKfycb.../exec）
+     * 若同時放入 GAS 專案直接執行，系統會自動改用 google.script.run，不受此設定影響。
+     */
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbynmr0D11f4cJnNTQK4fgiYifoB6yrcF4btHiaikhtdtmgpPLOKGFOLPRUikeW506VK7w/exec';
+
+    // 系統常數
+    const MAX_ORIGINAL_FILE_BYTES = 5 * 1024 * 1024; // 5MB
+    const CROP_OUTPUT_W = 700;  // 輸出解析度寬度（嚴格符合 3.5 : 4.5 = 7 : 9）
+    const CROP_OUTPUT_H = 900;  // 輸出解析度高度
+    const JPEG_QUALITY = 0.92;
+
+    // 台灣身分證字號字母對應值（內政部標準）
+    const TW_ID_LETTER_MAP = {
+      A: 10, B: 11, C: 12, D: 13, E: 14, F: 15, G: 16, H: 17, I: 34, J: 18,
+      K: 19, L: 20, M: 21, N: 22, O: 35, P: 23, Q: 24, R: 25, S: 26, T: 27,
+      U: 28, V: 29, W: 32, X: 30, Y: 31, Z: 33
+    };
+
+    // DOM 元素參照
+    const form = document.getElementById('registrationForm');
+    const formCard = document.getElementById('formCard');
+    const successCard = document.getElementById('successCard');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const serverErrorBanner = document.getElementById('serverErrorBanner');
+    const configWarning = document.getElementById('configWarning');
+
+    const consentAgreed = document.getElementById('consentAgreed');
+    const consentWrapper = document.getElementById('consentWrapper');
+    const elementarySchool = document.getElementById('elementarySchool');
+    const otherSchoolBox = document.getElementById('otherSchoolBox');
+    const otherSchoolName = document.getElementById('otherSchoolName');
+    const elementaryClass = document.getElementById('elementaryClass');
+    const elementarySeat = document.getElementById('elementarySeat');
+    const studentName = document.getElementById('studentName');
+    const nationalId = document.getElementById('nationalId');
+    const isForeignStudent = document.getElementById('isForeignStudent');
+    const idValidBadge = document.getElementById('idValidBadge');
+    const nationalIdError = document.getElementById('nationalIdError');
+    const fatherName = document.getElementById('fatherName');
+    const motherName = document.getElementById('motherName');
+
+    const photoInput = document.getElementById('photoInput');
+    const uploadDropzone = document.getElementById('uploadDropzone');
+    const photoPreviewCard = document.getElementById('photoPreviewCard');
+    const photoPreviewImg = document.getElementById('photoPreviewImg');
+    const photoFileName = document.getElementById('photoFileName');
+    const photoFileInfo = document.getElementById('photoFileInfo');
+    const reCropPhotoBtn = document.getElementById('reCropPhotoBtn');
+    const changePhotoBtn = document.getElementById('changePhotoBtn');
+    const photoError = document.getElementById('photoError');
+
+    // 裁切視窗 DOM
+    const cropModal = document.getElementById('cropModal');
+    const cropStageWrap = document.getElementById('cropStageWrap');
+    const cropCanvas = document.getElementById('cropCanvas');
+    const cropZoomSlider = document.getElementById('cropZoomSlider');
+    const cropRotateLeftBtn = document.getElementById('cropRotateLeftBtn');
+    const cropRotateRightBtn = document.getElementById('cropRotateRightBtn');
+    const cropResetBtn = document.getElementById('cropResetBtn');
+    const cropCancelBtn = document.getElementById('cropCancelBtn');
+    const cropConfirmBtn = document.getElementById('cropConfirmBtn');
+
+    const submitBtn = document.getElementById('submitBtn');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+
+    // 暫存已處理之標準 JPEG Data URL 與裁切器狀態
+    let processedPhotoDataUrl = '';
+    let isSubmitting = false;
+
+    const cropState = {
+      rawImage: null,
+      sourceCanvas: null,
+      fileName: '',
+      fileSize: 0,
+      rotationDeg: 0,
+      viewportW: 280,
+      viewportH: 360,
+      scale: 1,
+      minScale: 1,
+      maxScale: 4,
+      offsetX: 0,
+      offsetY: 0,
+      isDragging: false,
+      lastX: 0,
+      lastY: 0,
+      pinchStartDist: 0,
+      pinchStartScale: 1
+    };
+
+    function isRunningInsideGas() {
+      return typeof google !== 'undefined' && google.script && google.script.run;
+    }
+
+    function isApiUrlConfigured() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(GAS_WEB_APP_URL.trim());
+    }
+
+    // 頁面初始化：若為獨立靜態託管且尚未設定 GAS URL，顯示管理員提醒
+    (function init() {
+      if (!isRunningInsideGas() && !isApiUrlConfigured()) {
+        configWarning.classList.remove('hidden');
+      }
+      updateSubmitButtonState();
+    })();
+
+    /**
+     * 台灣身分證字號格式 + 檢查碼驗證
+     */
+    function isValidTaiwanId(id) {
+      if (!/^[A-Z][12]\d{8}$/.test(id)) {
+        return false;
+      }
+      const letterCode = TW_ID_LETTER_MAP[id.charAt(0)];
+      if (!letterCode) return false;
+
+      const n1 = Math.floor(letterCode / 10);
+      const n2 = letterCode % 10;
+      let sum = n1 * 1 + n2 * 9;
+
+      const weights = [8, 7, 6, 5, 4, 3, 2, 1, 1];
+      for (let i = 1; i <= 9; i++) {
+        sum += Number(id.charAt(i)) * weights[i - 1];
+      }
+      return sum % 10 === 0;
+    }
+
+    function setFieldError(wrapperId, hasError, customMsg) {
+      const el = document.getElementById(wrapperId);
+      if (!el) return;
+      if (hasError) {
+        el.classList.add('has-error');
+        if (customMsg) {
+          const msgEl = el.querySelector('.error-msg');
+          if (msgEl) msgEl.textContent = customMsg;
+        }
+      } else {
+        el.classList.remove('has-error');
+      }
+    }
+
+    function updateSubmitButtonState() {
+      submitBtn.disabled = !consentAgreed.checked || isSubmitting;
+    }
+
+    function showServerError(message) {
+      serverErrorBanner.textContent = '⚠️ ' + message;
+      serverErrorBanner.classList.remove('hidden');
+      serverErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hideServerError() {
+      serverErrorBanner.classList.add('hidden');
+      serverErrorBanner.textContent = '';
+    }
+
+    // 個資同意勾選事件
+    consentAgreed.addEventListener('change', () => {
+      if (consentAgreed.checked) {
+        consentWrapper.classList.remove('has-error');
+      }
+      updateSubmitButtonState();
+    });
+
+    // 畢業國小動態展開「其他國小」
+    elementarySchool.addEventListener('change', () => {
+      const isOther = elementarySchool.value === '__OTHER__';
+      otherSchoolBox.classList.toggle('hidden', !isOther);
+      otherSchoolName.required = isOther;
+      setFieldError('fieldSchool', false);
+      if (isOther) {
+        setTimeout(() => otherSchoolName.focus(), 60);
+      } else {
+        otherSchoolName.value = '';
+        setFieldError('fieldOtherSchool', false);
+      }
+    });
+
+    otherSchoolName.addEventListener('input', () => {
+      if (otherSchoolName.value.trim()) setFieldError('fieldOtherSchool', false);
+    });
+
+    elementaryClass.addEventListener('input', () => {
+      if (elementaryClass.value.trim()) setFieldError('fieldClass', false);
+    });
+
+    elementarySeat.addEventListener('input', () => {
+      const v = elementarySeat.value.trim();
+      if (/^\d{1,2}$/.test(v) && Number(v) >= 1 && Number(v) <= 99) {
+        setFieldError('fieldSeat', false);
+      }
+    });
+
+    studentName.addEventListener('input', () => {
+      if (studentName.value.trim()) setFieldError('fieldStudentName', false);
+    });
+
+    fatherName.addEventListener('input', () => {
+      if (fatherName.value.trim()) setFieldError('fieldFatherName', false);
+    });
+
+    motherName.addEventListener('input', () => {
+      if (motherName.value.trim()) setFieldError('fieldMotherName', false);
+    });
+
+    // 身分證字號即時轉大寫與檢查碼驗證回饋
+    function validateNationalIdLive(showErrorWhenIncomplete) {
+      const val = nationalId.value.replace(/\s+/g, '').toUpperCase();
+      if (nationalId.value !== val) {
+        nationalId.value = val;
+      }
+
+      if (!isForeignStudent.checked) {
+        if (val.length === 10 && isValidTaiwanId(val)) {
+          idValidBadge.classList.add('show');
+          setFieldError('fieldNationalId', false);
+          return true;
+        }
+        idValidBadge.classList.remove('show');
+        if (showErrorWhenIncomplete || val.length >= 10) {
+          const msg = !val
+            ? '請輸入學生身分證字號。'
+            : !/^[A-Z][12]\d{8}$/.test(val)
+              ? '格式錯誤：須為 1 碼英文字母 + 9 碼數字（第 2 碼為 1 或 2）。'
+              : '身分證字號檢查碼不正確，請再次核對是否輸入有誤。';
+          setFieldError('fieldNationalId', true, msg);
+        } else {
+          setFieldError('fieldNationalId', false);
+        }
+        return false;
+      } else {
+        idValidBadge.classList.remove('show');
+        if (/^[A-Z0-9_-]{5,20}$/.test(val)) {
+          setFieldError('fieldNationalId', false);
+          return true;
+        }
+        if (showErrorWhenIncomplete) {
+          setFieldError(
+            'fieldNationalId',
+            true,
+            '請輸入 5 至 20 碼英文字母或數字（居留證號／護照號碼，勿含空白或特殊符號）。'
+          );
+        }
+        return false;
+      }
+    }
+
+    nationalId.addEventListener('input', () => validateNationalIdLive(false));
+    nationalId.addEventListener('blur', () => {
+      if (nationalId.value.trim()) validateNationalIdLive(true);
+    });
+
+    isForeignStudent.addEventListener('change', () => {
+      if (isForeignStudent.checked) {
+        nationalId.placeholder = '請輸入居留證號或護照號碼（英數字自動轉大寫）';
+        idValidBadge.classList.remove('show');
+      } else {
+        nationalId.placeholder = '例如：B123456780（英文字母自動轉大寫）';
+      }
+      setFieldError('fieldNationalId', false);
+      if (nationalId.value.trim()) validateNationalIdLive(false);
+    });
+
+    /**
+     * 大頭照選取、驗證、Canvas 轉標準 JPG 與即時預覽
+     */
+    uploadDropzone.addEventListener('click', () => photoInput.click());
+    uploadDropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        photoInput.click();
+      }
+    });
+    changePhotoBtn.addEventListener('click', () => {
+      photoInput.value = '';
+      photoInput.click();
+    });
+    reCropPhotoBtn.addEventListener('click', () => {
+      if (cropState.rawImage) {
+        openCropModal(false);
+      } else {
+        photoInput.click();
+      }
+    });
+
+    uploadDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadDropzone.classList.add('dragover');
+    });
+    uploadDropzone.addEventListener('dragleave', () => {
+      uploadDropzone.classList.remove('dragover');
+    });
+    uploadDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadDropzone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handlePhotoFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    photoInput.addEventListener('change', () => {
+      if (photoInput.files && photoInput.files[0]) {
+        handlePhotoFile(photoInput.files[0]);
+      }
+    });
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function handlePhotoFile(file) {
+      setFieldError('fieldPhoto', false);
+
+      // 驗證副檔名與 MIME 類型（僅允許 JPG / PNG）
+      const validMime = file.type === 'image/jpeg' || file.type === 'image/png';
+      const validExt = /\.(jpe?g|png)$/i.test(file.name);
+      if (!validMime && !validExt) {
+        photoInput.value = '';
+        setFieldError('fieldPhoto', true, '檔案格式不符，僅支援 JPG 或 PNG 格式照片。');
+        return;
+      }
+
+      // 驗證原始檔案大小（5MB 以內）
+      if (file.size > MAX_ORIGINAL_FILE_BYTES) {
+        photoInput.value = '';
+        setFieldError(
+          'fieldPhoto',
+          true,
+          '照片檔案大小為 ' + formatBytes(file.size) + '，超過 5MB 上限，請重新選擇或壓縮後再上傳。'
+        );
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          cropState.rawImage = img;
+          cropState.fileName = file.name;
+          cropState.fileSize = file.size;
+          cropState.rotationDeg = 0;
+          openCropModal(true);
+        };
+        img.onerror = () => {
+          photoInput.value = '';
+          setFieldError('fieldPhoto', true, '無法讀取此圖片檔案，請確認照片未損毀。');
+        };
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => {
+        photoInput.value = '';
+        setFieldError('fieldPhoto', true, '讀取檔案時發生錯誤，請再試一次。');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * ========================================================================
+     * 3.5 : 4.5 大頭照線上互動裁切器（零外部相依、支援手機拖曳與雙指縮放）
+     * ========================================================================
+     */
+    function buildRotatedSourceCanvas() {
+      const img = cropState.rawImage;
+      if (!img) return;
+      const deg = ((cropState.rotationDeg % 360) + 360) % 360;
+      const swap = deg === 90 || deg === 270;
+      const w = swap ? img.naturalHeight : img.naturalWidth;
+      const h = swap ? img.naturalWidth : img.naturalHeight;
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const ctx = off.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate((deg * Math.PI) / 180);
+      ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+      cropState.sourceCanvas = off;
+    }
+
+    function syncCropViewportAndBounds(resetTransform) {
+      if (!cropState.sourceCanvas) return;
+      const rect = cropStageWrap.getBoundingClientRect();
+      const vw = Math.max(180, Math.round(rect.width));
+      const vh = Math.max(231, Math.round(rect.height));
+      cropState.viewportW = vw;
+      cropState.viewportH = vh;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cropCanvas.width = Math.round(vw * dpr);
+      cropCanvas.height = Math.round(vh * dpr);
+
+      const srcW = cropState.sourceCanvas.width;
+      const srcH = cropState.sourceCanvas.height;
+      // 最小縮放倍數確保照片完全鋪滿 3.5:4.5 裁切框，不留白邊
+      cropState.minScale = Math.max(vw / srcW, vh / srcH);
+      cropState.maxScale = Math.max(cropState.minScale * 4.5, 3);
+
+      if (resetTransform) {
+        cropState.scale = cropState.minScale;
+        cropState.offsetX = 0;
+        cropState.offsetY = 0;
+      } else {
+        cropState.scale = Math.max(cropState.minScale, Math.min(cropState.maxScale, cropState.scale));
+      }
+
+      clampCropOffset();
+      updateZoomSliderFromScale();
+      renderCropCanvas();
+    }
+
+    function clampCropOffset() {
+      if (!cropState.sourceCanvas) return;
+      const drawW = cropState.sourceCanvas.width * cropState.scale;
+      const drawH = cropState.sourceCanvas.height * cropState.scale;
+      const maxX = Math.max(0, (drawW - cropState.viewportW) / 2);
+      const maxY = Math.max(0, (drawH - cropState.viewportH) / 2);
+      cropState.offsetX = Math.max(-maxX, Math.min(maxX, cropState.offsetX));
+      cropState.offsetY = Math.max(-maxY, Math.min(maxY, cropState.offsetY));
+    }
+
+    function updateZoomSliderFromScale() {
+      const ratio = cropState.scale / cropState.minScale;
+      const maxRatio = cropState.maxScale / cropState.minScale;
+      cropZoomSlider.min = '100';
+      cropZoomSlider.max = String(Math.round(maxRatio * 100));
+      cropZoomSlider.value = String(Math.round(ratio * 100));
+    }
+
+    function renderCropCanvas() {
+      if (!cropState.sourceCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const ctx = cropCanvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cropState.viewportW, cropState.viewportH);
+
+      const drawW = cropState.sourceCanvas.width * cropState.scale;
+      const drawH = cropState.sourceCanvas.height * cropState.scale;
+      const drawX = (cropState.viewportW - drawW) / 2 + cropState.offsetX;
+      const drawY = (cropState.viewportH - drawH) / 2 + cropState.offsetY;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(cropState.sourceCanvas, drawX, drawY, drawW, drawH);
+      ctx.restore();
+    }
+
+    function openCropModal(resetTransform) {
+      cropModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      buildRotatedSourceCanvas();
+      requestAnimationFrame(() => {
+        syncCropViewportAndBounds(resetTransform);
+      });
+    }
+
+    function closeCropModal() {
+      cropModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      cropState.isDragging = false;
+      cropStageWrap.classList.remove('dragging');
+    }
+
+    function setCropScaleCentered(newScale) {
+      const prevScale = cropState.scale;
+      const clamped = Math.max(cropState.minScale, Math.min(cropState.maxScale, newScale));
+      if (prevScale > 0) {
+        const factor = clamped / prevScale;
+        cropState.offsetX *= factor;
+        cropState.offsetY *= factor;
+      }
+      cropState.scale = clamped;
+      clampCropOffset();
+      updateZoomSliderFromScale();
+      renderCropCanvas();
+    }
+
+    // 縮放拉桿、旋轉、重設按鈕
+    cropZoomSlider.addEventListener('input', () => {
+      const pct = Number(cropZoomSlider.value) / 100;
+      setCropScaleCentered(cropState.minScale * pct);
+    });
+
+    cropRotateLeftBtn.addEventListener('click', () => {
+      cropState.rotationDeg = (cropState.rotationDeg - 90 + 360) % 360;
+      buildRotatedSourceCanvas();
+      syncCropViewportAndBounds(true);
+    });
+
+    cropRotateRightBtn.addEventListener('click', () => {
+      cropState.rotationDeg = (cropState.rotationDeg + 90) % 360;
+      buildRotatedSourceCanvas();
+      syncCropViewportAndBounds(true);
+    });
+
+    cropResetBtn.addEventListener('click', () => {
+      cropState.rotationDeg = 0;
+      buildRotatedSourceCanvas();
+      syncCropViewportAndBounds(true);
+    });
+
+    // 滑鼠拖曳與滾輪縮放
+    cropStageWrap.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      cropState.isDragging = true;
+      cropState.lastX = e.clientX;
+      cropState.lastY = e.clientY;
+      cropStageWrap.classList.add('dragging');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!cropState.isDragging) return;
+      cropState.offsetX += e.clientX - cropState.lastX;
+      cropState.offsetY += e.clientY - cropState.lastY;
+      cropState.lastX = e.clientX;
+      cropState.lastY = e.clientY;
+      clampCropOffset();
+      renderCropCanvas();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!cropState.isDragging) return;
+      cropState.isDragging = false;
+      cropStageWrap.classList.remove('dragging');
+    });
+
+    cropStageWrap.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.08 : 0.92;
+      setCropScaleCentered(cropState.scale * factor);
+    }, { passive: false });
+
+    // 手機單指拖曳與雙指捏合縮放
+    function getTouchDistance(t1, t2) {
+      const dx = t1.clientX - t2.clientX;
+      const dy = t1.clientY - t2.clientY;
+      return Math.hypot(dx, dy);
+    }
+
+    cropStageWrap.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1) {
+        cropState.isDragging = true;
+        cropState.lastX = e.touches[0].clientX;
+        cropState.lastY = e.touches[0].clientY;
+      } else if (e.touches.length === 2) {
+        cropState.isDragging = false;
+        cropState.pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+        cropState.pinchStartScale = cropState.scale;
+      }
+    }, { passive: false });
+
+    cropStageWrap.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1 && cropState.isDragging) {
+        cropState.offsetX += e.touches[0].clientX - cropState.lastX;
+        cropState.offsetY += e.touches[0].clientY - cropState.lastY;
+        cropState.lastX = e.touches[0].clientX;
+        cropState.lastY = e.touches[0].clientY;
+        clampCropOffset();
+        renderCropCanvas();
+      } else if (e.touches.length === 2 && cropState.pinchStartDist > 0) {
+        const dist = getTouchDistance(e.touches[0], e.touches[1]);
+        setCropScaleCentered(cropState.pinchStartScale * (dist / cropState.pinchStartDist));
+      }
+    }, { passive: false });
+
+    cropStageWrap.addEventListener('touchend', (e) => {
+      if (e.touches.length === 1) {
+        cropState.isDragging = true;
+        cropState.lastX = e.touches[0].clientX;
+        cropState.lastY = e.touches[0].clientY;
+      } else {
+        cropState.isDragging = false;
+        cropState.pinchStartDist = 0;
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!cropModal.classList.contains('hidden')) {
+        syncCropViewportAndBounds(false);
+      }
+    });
+
+    // 取消裁切
+    cropCancelBtn.addEventListener('click', () => {
+      closeCropModal();
+      if (!processedPhotoDataUrl) {
+        photoInput.value = '';
+      }
+    });
+
+    // 確認裁切並匯出嚴格 3.5:4.5 (700x900) 標準 JPEG
+    cropConfirmBtn.addEventListener('click', () => {
+      try {
+        if (!cropState.sourceCanvas) return;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = CROP_OUTPUT_W;
+        outCanvas.height = CROP_OUTPUT_H;
+        const outCtx = outCanvas.getContext('2d');
+        outCtx.fillStyle = '#ffffff';
+        outCtx.fillRect(0, 0, CROP_OUTPUT_W, CROP_OUTPUT_H);
+        outCtx.imageSmoothingEnabled = true;
+        outCtx.imageSmoothingQuality = 'high';
+
+        const drawW = cropState.sourceCanvas.width * cropState.scale;
+        const drawH = cropState.sourceCanvas.height * cropState.scale;
+        const drawX = (cropState.viewportW - drawW) / 2 + cropState.offsetX;
+        const drawY = (cropState.viewportH - drawH) / 2 + cropState.offsetY;
+
+        const ratioX = CROP_OUTPUT_W / cropState.viewportW;
+        const ratioY = CROP_OUTPUT_H / cropState.viewportH;
+        outCtx.drawImage(
+          cropState.sourceCanvas,
+          drawX * ratioX,
+          drawY * ratioY,
+          drawW * ratioX,
+          drawH * ratioY
+        );
+
+        const jpegDataUrl = outCanvas.toDataURL('image/jpeg', JPEG_QUALITY);
+        const approxJpegBytes = Math.round((jpegDataUrl.length - 'data:image/jpeg;base64,'.length) * 0.75);
+
+        processedPhotoDataUrl = jpegDataUrl;
+        photoPreviewImg.src = jpegDataUrl;
+        photoFileName.textContent = cropState.fileName;
+        photoFileInfo.textContent =
+          '已裁切為 3.5:4.5 標準 JPG（' + CROP_OUTPUT_W + '×' + CROP_OUTPUT_H + '，約 ' + formatBytes(approxJpegBytes) + '）';
+
+        setFieldError('fieldPhoto', false);
+        uploadDropzone.classList.add('hidden');
+        photoPreviewCard.classList.remove('hidden');
+        closeCropModal();
+      } catch (err) {
+        closeCropModal();
+        clearPhotoSelection();
+        setFieldError('fieldPhoto', true, '照片裁切處理失敗，請更換其他 JPG 或 PNG 照片再試。');
+      }
+    });
+
+    function clearPhotoSelection() {
+      processedPhotoDataUrl = '';
+      cropState.rawImage = null;
+      cropState.sourceCanvas = null;
+      cropState.fileName = '';
+      cropState.fileSize = 0;
+      cropState.rotationDeg = 0;
+      photoInput.value = '';
+      photoPreviewImg.src = '';
+      photoPreviewCard.classList.add('hidden');
+      uploadDropzone.classList.remove('hidden');
+    }
+
+    /**
+     * 表單整體驗證
+     */
+    function validateAllFields() {
+      let firstErrorEl = null;
+      const markFirst = (el) => {
+        if (!firstErrorEl) firstErrorEl = el;
+      };
+
+      if (!consentAgreed.checked) {
+        consentWrapper.classList.add('has-error');
+        markFirst(consentWrapper);
+      } else {
+        consentWrapper.classList.remove('has-error');
+      }
+
+      const schoolVal = elementarySchool.value;
+      if (!schoolVal) {
+        setFieldError('fieldSchool', true);
+        markFirst(document.getElementById('fieldSchool'));
+      } else {
+        setFieldError('fieldSchool', false);
+      }
+
+      if (schoolVal === '__OTHER__' && !otherSchoolName.value.trim()) {
+        setFieldError('fieldOtherSchool', true);
+        markFirst(document.getElementById('fieldOtherSchool'));
+      } else {
+        setFieldError('fieldOtherSchool', false);
+      }
+
+      if (!elementaryClass.value.trim()) {
+        setFieldError('fieldClass', true);
+        markFirst(document.getElementById('fieldClass'));
+      } else {
+        setFieldError('fieldClass', false);
+      }
+
+      const seatVal = elementarySeat.value.trim();
+      if (!/^\d{1,2}$/.test(seatVal) || Number(seatVal) < 1 || Number(seatVal) > 99) {
+        setFieldError('fieldSeat', true);
+        markFirst(document.getElementById('fieldSeat'));
+      } else {
+        setFieldError('fieldSeat', false);
+      }
+
+      if (!studentName.value.trim()) {
+        setFieldError('fieldStudentName', true);
+        markFirst(document.getElementById('fieldStudentName'));
+      } else {
+        setFieldError('fieldStudentName', false);
+      }
+
+      if (!validateNationalIdLive(true)) {
+        markFirst(document.getElementById('fieldNationalId'));
+      }
+
+      if (!fatherName.value.trim()) {
+        setFieldError('fieldFatherName', true);
+        markFirst(document.getElementById('fieldFatherName'));
+      } else {
+        setFieldError('fieldFatherName', false);
+      }
+
+      if (!motherName.value.trim()) {
+        setFieldError('fieldMotherName', true);
+        markFirst(document.getElementById('fieldMotherName'));
+      } else {
+        setFieldError('fieldMotherName', false);
+      }
+
+      if (!processedPhotoDataUrl) {
+        setFieldError('fieldPhoto', true, '請上傳學生大頭照（JPG / PNG，5MB 以內）。');
+        markFirst(document.getElementById('fieldPhoto'));
+      } else {
+        setFieldError('fieldPhoto', false);
+      }
+
+      if (firstErrorEl) {
+        firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+      return true;
+    }
+
+    /**
+     * 送出表單（自動支援獨立靜態網頁 fetch POST 與 GAS google.script.run）
+     */
+    async function sendToBackend(payload) {
+      if (isRunningInsideGas()) {
+        return new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : '伺服器回應失敗')))
+            .submitRegistration(payload);
+        });
+      }
+
+      if (!isApiUrlConfigured()) {
+        throw new Error('尚未設定後端 Google Apps Script 網址（GAS_WEB_APP_URL），請通知教務處註冊組完成系統設定。');
+      }
+
+      // 使用 text/plain;charset=utf-8 避免 GAS Web App 觸發 CORS Preflight 失敗
+      const response = await fetch(GAS_WEB_APP_URL.trim(), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+
+      if (!response.ok) {
+        throw new Error('伺服器連線異常（HTTP ' + response.status + '），請稍後再試。');
+      }
+
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('後端回傳格式異常，請確認 GAS 網頁應用程式權限已設為「所有人」。');
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideServerError();
+
+      if (isSubmitting) return;
+      if (!validateAllFields()) return;
+
+      const finalSchool =
+        elementarySchool.value === '__OTHER__'
+          ? otherSchoolName.value.trim()
+          : elementarySchool.value;
+
+      const payload = {
+        consentAgreed: consentAgreed.checked,
+        elementarySchool: finalSchool,
+        elementaryClass: elementaryClass.value.trim(),
+        elementarySeat: elementarySeat.value.trim(),
+        studentName: studentName.value.trim(),
+        nationalId: nationalId.value.trim().toUpperCase(),
+        isForeignStudent: isForeignStudent.checked,
+        fatherName: fatherName.value.trim(),
+        motherName: motherName.value.trim(),
+        photoBase64: processedPhotoDataUrl
+      };
+
+      isSubmitting = true;
+      updateSubmitButtonState();
+      loadingOverlay.classList.remove('hidden');
+
+      try {
+        const result = await sendToBackend(payload);
+        if (!result || !result.success) {
+          throw new Error((result && result.message) || '上傳失敗，請檢查資料後重試。');
+        }
+        renderSuccessScreen(result);
+      } catch (err) {
+        showServerError(err.message || '網路連線不穩或伺服器忙碌中，請稍後再試。');
+      } finally {
+        isSubmitting = false;
+        loadingOverlay.classList.add('hidden');
+        updateSubmitButtonState();
+      }
+    });
+
+    function renderSuccessScreen(res) {
+      const badge = document.getElementById('successBadge');
+      if (res.isUpdate) {
+        badge.textContent = '✓ 資料已更新覆蓋成功';
+        badge.classList.add('is-update');
+      } else {
+        badge.textContent = '✓ 首次上傳成功';
+        badge.classList.remove('is-update');
+      }
+
+      document.getElementById('resStudentName').textContent = res.studentName || '-';
+      document.getElementById('resSchool').textContent = res.elementarySchool || '-';
+      document.getElementById('resMaskedId').textContent = res.maskedId || '-';
+      document.getElementById('resTimestamp').textContent = res.timestamp || '-';
+
+      formCard.classList.add('hidden');
+      successCard.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    resetFormBtn.addEventListener('click', () => {
+      form.reset();
+      otherSchoolBox.classList.add('hidden');
+      otherSchoolName.required = false;
+      idValidBadge.classList.remove('show');
+      nationalId.placeholder = '例如：B123456780（英文字母自動轉大寫）';
+      clearPhotoSelection();
+      hideServerError();
+      document.querySelectorAll('.has-error').forEach((el) => el.classList.remove('has-error'));
+      updateSubmitButtonState();
+
+      successCard.classList.add('hidden');
+      formCard.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
